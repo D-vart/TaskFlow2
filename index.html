@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <!-- Metadados Essenciais para SEO e Responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - Gerenciador de tarefas inteligente, elegante e minimalista para aumentar sua produtividade diária.">
+    <meta name="keywords" content="tarefas, to-do list, produtividade, organização, gerenciador de tarefas">
+    <meta name="author" content="TaskFlow Team">
+    
+    <title>TaskFlow • Gerenciador de Tarefas Elegante & Produtividade</title>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans para máxima legibilidade e sofisticação -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Estilos Customizados -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Container Principal da Aplicação -->
+    <div class="app-wrapper">
+        
+        <!-- Cabeçalho / Navbar Superior -->
+        <header class="app-header" id="main-header">
+            <div class="header-container">
+                <!-- Logotipo e Identidade Visual -->
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="brand-title">TaskFlow</h1>
+                        <span class="brand-subtitle">Foco & Clareza</span>
+                    </div>
+                </div>
+
+                <!-- Saudação Dinâmica e Data Atual -->
+                <div class="header-info">
+                    <div class="date-badge" id="current-date">Sexta-feira, 14 de Agosto</div>
+                    <div class="greeting-badge" id="dynamic-greeting">Bom dia!</div>
+                </div>
+
+                <!-- Ações do Cabeçalho: Alternador de Tema e Ações Rápidas -->
+                <div class="header-actions">
+                    <button class="btn-icon" id="theme-toggle-btn" aria-label="Alternar tema claro e escuro" title="Alternar Tema">
+                        <!-- Ícone do Sol (Modo Claro) -->
+                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <!-- Ícone da Lua (Modo Escuro) -->
+                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Seção Principal de Conteúdo -->
+        <main class="main-content" id="main-content">
+            <div class="content-container">
+
+                <!-- Hero / Visão Geral de Produtividade -->
+                <section class="overview-section" aria-label="Resumo de Produtividade">
+                    <div class="overview-card">
+                        <div class="overview-text">
+                            <h2 class="overview-title">Suas Tarefas de Hoje</h2>
+                            <p class="overview-desc">Mantenha sua mente focada organizando prioridades com simplicidade.</p>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span class="progress-label">Progresso Geral</span>
+                                <span class="progress-percent" id="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+                                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                            </div>
+                            <div class="stats-pills">
+                                <span class="pill pill-total"><strong id="stat-total">0</strong> criadas</span>
+                                <span class="pill pill-pending"><strong id="stat-pending">0</strong> pendentes</span>
+                                <span class="pill pill-completed"><strong id="stat-completed">0</strong> concluídas</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Formulário de Criação de Tarefa Rápida -->
+                <section class="task-form-section" aria-label="Criar Nova Tarefa">
+                    <form class="task-form-card" id="task-form" autocomplete="off">
+                        <div class="form-main-row">
+                            <div class="input-group input-group-title">
+                                <label for="task-input-title" class="sr-only">Título da Tarefa</label>
+                                <input 
+                                    type="text" 
+                                    id="task-input-title" 
+                                    class="form-input text-input" 
+                                    placeholder="O que você precisa realizar hoje?..." 
+                                    required 
+                                    maxlength="120"
+                                >
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="btn-add-task">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span>Adicionar</span>
+                            </button>
+                        </div>
+
+                        <!-- Opções Adicionais da Tarefa (Prioridade, Categoria e Data de Entrega) -->
+                        <div class="form-options-row">
+                            <!-- Categoria -->
+                            <div class="option-item">
+                                <label for="task-input-category" class="option-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                                    </svg>
+                                    Categoria
+                                </label>
+                                <select id="task-input-category" class="form-select">
+                                    <option value="Trabalho">💼 Trabalho</option>
+                                    <option value="Pessoal" selected>🏠 Pessoal</option>
+                                    <option value="Estudos">📚 Estudos</option>
+                                    <option value="Saúde">🌱 Saúde & Bem-estar</option>
+                                    <option value="Finanças">💳 Finanças</option>
+                                </select>
+                            </div>
+
+                            <!-- Prioridade -->
+                            <div class="option-item">
+                                <label for="task-input-priority" class="option-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                                    </svg>
+                                    Prioridade
+                                </label>
+                                <select id="task-input-priority" class="form-select">
+                                    <option value="baixa">Baixa</option>
+                                    <option value="media" selected>Média</option>
+                                    <option value="alta">Alta</option>
+                                </select>
+                            </div>
+
+                            <!-- Data de Vencimento -->
+                            <div class="option-item">
+                                <label for="task-input-date" class="option-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    Vencimento
+                                </label>
+                                <input type="date" id="task-input-date" class="form-input date-input">
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Barra de Ferramentas, Filtros e Pesquisa -->
+                <section class="toolbar-section" aria-label="Filtros e Busca de Tarefas">
+                    <div class="toolbar-card">
+                        
+                        <!-- Abas de Status -->
+                        <div class="filter-tabs" role="tablist">
+                            <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true" id="tab-all">
+                                Todas <span class="tab-count" id="count-all">0</span>
+                            </button>
+                            <button class="tab-btn" data-filter="pending" role="tab" aria-selected="false" id="tab-pending">
+                                Pendentes <span class="tab-count" id="count-pending">0</span>
+                            </button>
+                            <button class="tab-btn" data-filter="completed" role="tab" aria-selected="false" id="tab-completed">
+                                Concluídas <span class="tab-count" id="count-completed">0</span>
+                            </button>
+                        </div>
+
+                        <!-- Filtros Rápidos e Campo de Busca -->
+                        <div class="toolbar-controls">
+                            <!-- Campo de Busca em Tempo Real -->
+                            <div class="search-box">
+                                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="search-input" class="search-input" placeholder="Buscar tarefas..." aria-label="Buscar tarefas">
+                                <button type="button" id="clear-search-btn" class="btn-clear-search" aria-label="Limpar busca" style="display: none;">&times;</button>
+                            </div>
+
+                            <!-- Ordenação -->
+                            <div class="sort-box">
+                                <label for="sort-select" class="sr-only">Ordenar por</label>
+                                <select id="sort-select" class="form-select select-sort" title="Ordenar tarefas">
+                                    <option value="created-desc">Mais Recentes</option>
+                                    <option value="created-asc">Mais Antigas</option>
+                                    <option value="priority-desc">Maior Prioridade</option>
+                                    <option value="due-date">Data de Vencimento</option>
+                                </select>
+                            </div>
+
+                            <!-- Ações em Lote -->
+                            <div class="batch-actions">
+                                <button type="button" class="btn btn-ghost" id="btn-clear-completed" title="Excluir tarefas concluídas">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                    <span>Limpar Concluídas</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Lista de Tarefas -->
+                <section class="tasks-section" aria-label="Lista de Tarefas">
+                    <ul class="task-list" id="task-list" role="list">
+                        <!-- Itens renderizados dinamicamente via JavaScript -->
+                    </ul>
+
+                    <!-- Estado Vazio (quando não houver tarefas) -->
+                    <div class="empty-state" id="empty-state" style="display: none;">
+                        <div class="empty-icon-wrapper">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="9" y1="15" x2="15" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h3 class="empty-title" id="empty-title">Tudo limpo por aqui!</h3>
+                        <p class="empty-subtitle" id="empty-subtitle">Você não possui tarefas nesta visualização. Que tal adicionar uma nova acima?</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Rodapé Elegante & Informativo -->
+        <footer class="app-footer">
+            <div class="footer-container">
+                <p class="footer-text">
+                    <strong>TaskFlow</strong> • Desenvolvido com HTML, CSS e JavaScript puro.
+                </p>
+                <div class="footer-shortcuts">
+                    <span class="shortcut-tip"><kbd>Enter</kbd> para adicionar</span>
+                    <span class="shortcut-tip"><kbd>Ctrl</kbd> + <kbd>F</kbd> para buscar</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para Edição de Tarefa -->
+    <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Editar Tarefa</h3>
+                <button type="button" class="btn-icon btn-close-modal" id="btn-close-modal" aria-label="Fechar modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="edit-task-form" class="modal-form">
+                <input type="hidden" id="edit-task-id">
+                
+                <div class="form-group">
+                    <label for="edit-task-title" class="form-label">Título da Tarefa</label>
+                    <input type="text" id="edit-task-title" class="form-input" required maxlength="120">
+                </div>
+
+                <div class="modal-grid">
+                    <div class="form-group">
+                        <label for="edit-task-category" class="form-label">Categoria</label>
+                        <select id="edit-task-category" class="form-select">
+                            <option value="Trabalho">💼 Trabalho</option>
+                            <option value="Pessoal">🏠 Pessoal</option>
+                            <option value="Estudos">📚 Estudos</option>
+                            <option value="Saúde">🌱 Saúde & Bem-estar</option>
+                            <option value="Finanças">💳 Finanças</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-task-priority" class="form-label">Prioridade</label>
+                        <select id="edit-task-priority" class="form-select">
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Média</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-task-date" class="form-label">Data de Vencimento</label>
+                    <input type="date" id="edit-task-date" class="form-input">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-edit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Container de Notificações Toast -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Script Principal da Aplicação -->
+    <script src="js/app.js"></script>
+</body>
+</html>
